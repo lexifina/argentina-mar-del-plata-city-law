@@ -1,10 +1,10 @@
 {
 "layout": "<kind>/<year>/<number>",
 "since": "2026-11-11",
-"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Ids not placed by the rule keep their folder.",
+"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. \"place\" gives a new act its folder; an act no rule places is held.",
 "paths": {
 "ordenanza-20684-2020": "ordenanza/2020/20684",
-"ordenanza-20684-2020-2": "ordenanza-20684-2020-2",
+"ordenanza-20684-2020-2": "ordenanza/2020/20684-2",
 "ordenanza-23733-2019": "ordenanza/2019/23733",
 "ordenanza-24075-2019": "ordenanza/2019/24075",
 "ordenanza-24076-2019": "ordenanza/2019/24076",
@@ -61,12 +61,12 @@
 "ordenanza-24260-2019": "ordenanza/2019/24260",
 "ordenanza-24265-2019": "ordenanza/2019/24265",
 "ordenanza-24276-2019": "ordenanza/2019/24276",
-"ordenanza-24276-2019-2": "ordenanza-24276-2019-2",
+"ordenanza-24276-2019-2": "ordenanza/2019/24276-2",
 "ordenanza-24278-2019": "ordenanza/2019/24278",
 "ordenanza-24279-2019": "ordenanza/2019/24279",
 "ordenanza-24288-2019": "ordenanza/2019/24288",
 "ordenanza-24296-2019": "ordenanza/2019/24296",
-"ordenanza-24296-2019-2": "ordenanza-24296-2019-2",
+"ordenanza-24296-2019-2": "ordenanza/2019/24296-2",
 "ordenanza-24297-2019": "ordenanza/2019/24297",
 "ordenanza-24303-2019": "ordenanza/2019/24303",
 "ordenanza-24304-2019": "ordenanza/2019/24304",
@@ -98,7 +98,7 @@
 "ordenanza-24398-2019": "ordenanza/2019/24398",
 "ordenanza-24399-2019": "ordenanza/2019/24399",
 "ordenanza-24401-2019": "ordenanza/2019/24401",
-"ordenanza-24401-2019-2": "ordenanza-24401-2019-2",
+"ordenanza-24401-2019-2": "ordenanza/2019/24401-2",
 "ordenanza-24406-2019": "ordenanza/2019/24406",
 "ordenanza-24419-2019": "ordenanza/2019/24419",
 "ordenanza-24430-2019": "ordenanza/2019/24430",
@@ -134,7 +134,7 @@
 "ordenanza-24798-2020": "ordenanza/2020/24798",
 "ordenanza-24799-2020": "ordenanza/2020/24799",
 "ordenanza-24802-2020": "ordenanza/2020/24802",
-"ordenanza-24802-2020-2": "ordenanza-24802-2020-2",
+"ordenanza-24802-2020-2": "ordenanza/2020/24802-2",
 "ordenanza-24812-2020": "ordenanza/2020/24812",
 "ordenanza-24819-2020": "ordenanza/2020/24819",
 "ordenanza-24835-2020": "ordenanza/2020/24835",
@@ -326,5 +326,39 @@
 "ordenanza-25627-2022": "ordenanza/2022/25627",
 "ordenanza-25639-2022": "ordenanza/2022/25639",
 "ordenanza-26207-2024": "ordenanza/2024/26207"
-}
+},
+"place": [
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)",
+"\\1/\\3/\\2"
+],
+[
+"(ordenanza|decreto|resolucion|decreto-ley)-(\\d[0-9a-z]*)-(1[6-9]\\d\\d|20[0-2]\\d)-(.+)",
+"\\1/\\3/\\2-\\4"
+],
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"Published": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+{
+"id": "(ordenanza|ley|decreto|decreto-ley)-([0-9a-z-]+)",
+"trailers": {
+"In-force": "(?P<year>\\d{4})-.*"
+},
+"to": "\\1/\\g<year>/\\2"
+},
+[
+"(constitu\\w*|konstitu\\w*|verfassung|grundgesetz|lei-organica|ustava|ustav)(-.*)?",
+"constitution/\\g<0>"
+],
+[
+"(cod|kodeks|kodeksi|kodik|kod|codice|code|kodex)[a-z]*-.+",
+"code/\\g<0>"
+]
+],
+"unplaced": "hold",
+"extended": "2026-12-29"
 }
